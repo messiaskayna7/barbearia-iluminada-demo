@@ -51,11 +51,4 @@
     return resp({ erro: 'Indisponível na demonstração.' }, 404);
   };
 
-  // Faixa avisando que é demonstração
-  document.addEventListener('DOMContentLoaded', () => {
-    const f = document.createElement('div');
-    f.textContent = 'Versão de demonstração: os pedidos de horário não são enviados.';
-    f.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;background:#E3BC5A;color:#000;font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:4px 8px;pointer-events:none';
-    document.body.append(f);
-  });
 })();
