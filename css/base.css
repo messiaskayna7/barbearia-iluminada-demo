@@ -1,0 +1,41 @@
+/* Base comum: cores, fontes, header, botões (idêntico à demo) */
+:root{
+  --cal:#F2F5F8; --muro:#1E3FD8; --muro2:#1634B8; --gelo:#52CCFF; --zinco:#8A93A3; --tinta:#000;
+  --bg:var(--cal); --fg:#0A1650; --muted:#45507A; --surface:#FFFFFF; --rule:#0A1650;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1650; --fg:#F2F5F8; --muted:#AFC0F0; --surface:#10226E; --rule:#52CCFF; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1650; --fg:#F2F5F8; --muted:#AFC0F0; --surface:#10226E; --rule:#52CCFF; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gelo);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.anton{font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.tag{font-family:"Rock Salt","Comic Sans MS",cursive;font-weight:400}
+
+/* barra */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--tinta)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:9;background:var(--tinta);color:#F2F5F8}
+header .wrap{height:56px;display:flex;align-items:center;justify-content:space-between}
+header .nome{font-size:1.35rem;text-decoration:none}
+header .nome b{color:var(--gelo);font-weight:400}
+.zap{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;
+  background:var(--gelo);color:#000;padding:9px 16px;border-radius:6px;border:2px solid #000}
+.zap:hover{background:#fff}
+.zap.big{font-size:1.15rem;padding:14px 24px;box-shadow:0 6px 0 #000}
+.zap.big:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.zap.ghost{background:transparent;color:inherit;border-color:currentColor}
+
+
+section{padding:96px 0}
+h2{margin:0 0 12px;font-size:clamp(2.8rem,8vw,5.2rem);line-height:.92}
+.intro{margin:0 0 40px;max-width:50ch;color:var(--muted);font-size:1.15rem}
+
+footer{background:#000;color:#8F9BC4;font-size:.88rem;text-align:center;padding:22px 20px}
+footer a{color:#B7C3E8}

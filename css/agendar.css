@@ -1,0 +1,97 @@
+/* Agendamento: estilos da demo */
+/* agendamento */
+.agenda>[hidden]{display:none!important}
+.agenda{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start}
+.passo{border:3px solid var(--fg);background:var(--surface);padding:20px 20px 22px;margin-bottom:18px}
+.passo h3{margin:0 0 14px;font-size:1.7rem;line-height:1;display:flex;gap:12px;align-items:center}
+.passo h3 b{display:inline-grid;place-items:center;width:36px;height:36px;background:var(--gelo);color:#000;border:2px solid #000;font-weight:400;font-size:1.2rem}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.op{font:700 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border:2px solid var(--fg);background:transparent;color:var(--fg);
+  border-radius:8px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.op:hover:not(:disabled){transform:translateY(-2px)}
+.op[aria-pressed="true"]{background:var(--gelo);color:#000;border-color:#000;box-shadow:0 4px 0 #000}
+.op:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.op small{display:block;font-weight:600;font-size:.78rem;opacity:.8}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.horas .op{text-align:center;padding:10px 6px}
+.vazio{color:var(--muted);margin:0}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campos label{display:grid;gap:6px;font-weight:700}
+.campos input{font:500 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:12px;border:2px solid var(--fg);border-radius:8px;background:var(--bg);color:var(--fg)}
+@media (max-width:560px){.campos{grid-template-columns:1fr}}
+.resumo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);background:#000;color:#F2F5F8;border:3px solid #000;padding:22px;box-shadow:8px 8px 0 var(--muro)}
+.resumo h3{margin:0 0 14px;font-size:1.8rem;color:var(--gelo)}
+.resumo dl{margin:0 0 18px;display:grid;gap:10px}
+.resumo dt{font-size:.8rem;color:#8F9BC4;font-weight:700}
+.resumo dd{margin:0;font-weight:700;font-size:1.05rem}
+.resumo .zap{width:100%;justify-content:center;font-size:1.05rem;padding:14px}
+.resumo .zap:disabled{opacity:.4;cursor:not-allowed}
+.resumo .aviso{margin:12px 0 0;font-size:.85rem;color:#8F9BC4}
+.erro{color:#FF8FA3;font-weight:700;margin:10px 0 0;font-size:.92rem}
+.feito{grid-column:1/-1;text-align:center;border:3px solid #000;background:var(--gelo);color:#000;padding:36px 22px;box-shadow:8px 8px 0 #000}
+.feito h3{margin:0 0 8px;font-size:clamp(2.2rem,7vw,3.4rem);line-height:.95}
+.feito p{margin:0 auto 18px;max-width:42ch;font-weight:600}
+.feito .zap{background:#000;color:#fff;border-color:#000}
+@media (max-width:860px){.agenda{grid-template-columns:1fr}.resumo{position:static}}
+
+/* ===== Página /agendar (complementos no mesmo estilo) ===== */
+.pg-agendar section{padding-top:calc(96px + env(safe-area-inset-top,0px))}
+.aviso-fixo{margin:-18px 0 30px;max-width:60ch;padding:12px 16px;background:var(--surface);border:3px solid var(--fg);border-left:10px solid var(--gelo);font-size:1rem}
+.plano{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.plano-rot{font-weight:800}
+.opcoes.mini .op{padding:7px 13px;font-size:.92rem}
+.dias{display:grid;grid-auto-flow:column;grid-auto-columns:78px;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:thin}
+.dias .op{scroll-snap-align:start;text-align:center;padding:9px 4px}
+.dias .op:disabled{text-decoration:none}
+.horas{margin-top:14px}
+.horas:empty{display:none}
+.campos .largo{grid-column:1/-1}
+.campos textarea{font:500 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:12px;border:2px solid var(--fg);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical;min-height:84px}
+.campos input:focus,.campos textarea:focus{border-color:var(--muro)}
+.campos [aria-invalid="true"]{border-color:#E0244A}
+.opc{font-weight:500;color:var(--muted)}
+.contador{justify-self:end;font-size:.8rem;font-weight:600;color:var(--muted)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lgpd{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
+.resumo .linha{display:none}
+.resumo .zap[aria-busy="true"]{opacity:.7;cursor:progress}
+.feito .acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.feito .zap.ghost{background:transparent;color:#000;border-color:#000}
+.feito .codigo{font-size:.9rem;font-weight:700;opacity:.75}
+.carregando{opacity:.5;pointer-events:none}
+
+/* Celular: resumo vira barra fixa embaixo com o botão de confirmar */
+@media (max-width:860px){
+  .pg-agendar{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+  .resumo{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:8;margin:0;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-width:3px 0 0;box-shadow:0 -6px 0 var(--muro);
+    display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+  .resumo h3,.resumo dl,.resumo .aviso{display:none}
+  .resumo .linha{display:block;margin:0;font-weight:700;font-size:.92rem;line-height:1.25}
+  .resumo .zap{width:auto;padding:13px 18px}
+  .resumo .erro{grid-column:1/-1;grid-row:1;margin:0}
+  .pg-agendar .resumo[hidden]{display:none}
+}
+
+/* evita que a faixa de dias estique o layout */
+.agenda>.form,.passo{min-width:0}
+
+/* mensagem de "escolhe primeiro" ocupa a largura toda */
+.dias:has(>.vazio),.horas:has(>.vazio){display:block}
+
+/* Serviços com foto e preço */
+.opcoes.servicos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.op.srv{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-radius:10px}
+.op.srv img,.op.srv .srv-sem-foto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface);border-bottom:2px solid var(--fg)}
+.op.srv[aria-pressed="true"] img{border-bottom-color:#000}
+.srv-txt{display:grid;gap:2px;padding:10px 12px 12px}
+.srv-nome{line-height:1.15}
+.srv-preco{font:400 1.35rem "Anton",system-ui,sans-serif;letter-spacing:.01em}
+@media (max-width:560px){.opcoes.servicos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.srv-txt{padding:8px 10px 10px}.srv-preco{font-size:1.2rem}}
+
+/* Estilos dentro do serviço (Corte → Degradê limpo, Jaca, Americano…) */
+.estilos{margin-top:16px;padding:14px;border:2px dashed var(--fg);border-radius:10px;display:grid;gap:10px}
+.estilos[hidden]{display:none}
+.estilos .op{display:inline-flex;align-items:center;gap:8px}
+.estilos .op.com-foto{padding:4px 13px 4px 4px}
+.estilos .op img{width:34px;height:34px;object-fit:cover;border-radius:6px;display:block}

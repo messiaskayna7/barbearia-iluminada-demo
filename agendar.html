@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marca teu horário · Iluminada 81</title>
+<meta name="description" content="Agende online na Barbearia Iluminada 81, Recife. Escolhe o barbeiro, o serviço e o horário.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/agendar.css?v=4">
+</head>
+<body class="pg-agendar">
+<header>
+  <div class="wrap">
+    <a class="nome anton" href="./">Iluminada <b>81</b></a>
+    <a class="zap ghost" href="./">Voltar</a>
+  </div>
+</header>
+<main>
+  <section id="agendar" aria-label="Agendamento">
+    <div class="wrap">
+      <h2 class="anton">Marca teu horário</h2>
+      <p class="intro">Escolhe o barbeiro, o serviço e o horário. Ele confirma e tu recebe a resposta no WhatsApp.</p>
+      <p class="aviso-fixo"><b>Atendimento só com hora marcada.</b> Pra remarcar, avisa com antecedência.</p>
+
+      <form class="agenda" id="agenda" novalidate>
+        <div class="form">
+          <div class="passo" id="p1" role="group" aria-labelledby="t1">
+            <h3 class="anton" id="t1"><b>1</b>Com quem</h3>
+            <div class="opcoes" data-grupo="barbeiro"><p class="vazio">Carregando…</p></div>
+          </div>
+
+          <div class="passo" id="p2" role="group" aria-labelledby="t2">
+            <h3 class="anton" id="t2"><b>2</b>Qual serviço</h3>
+            <div class="opcoes" data-grupo="servico"><p class="vazio">Carregando…</p></div>
+            <div class="estilos" id="estilos" hidden>
+              <span class="plano-rot">Qual estilo?</span>
+              <div class="opcoes mini" data-grupo="estilo"></div>
+            </div>
+            <div class="plano">
+              <span class="plano-rot">Sou do plano?</span>
+              <div class="opcoes mini" data-grupo="plano">
+                <button type="button" class="op" data-v="" aria-pressed="true">Não</button>
+                <button type="button" class="op" data-v="bronze" aria-pressed="false">Bronze</button>
+                <button type="button" class="op" data-v="prata" aria-pressed="false">Prata</button>
+                <button type="button" class="op" data-v="ouro" aria-pressed="false">Ouro</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="passo" id="p3" role="group" aria-labelledby="t3">
+            <h3 class="anton" id="t3"><b>3</b>Dia e horário</h3>
+            <div class="dias" data-grupo="dia"><p class="vazio">Escolhe o barbeiro e o serviço primeiro.</p></div>
+            <div class="horas" data-grupo="hora" aria-live="polite"></div>
+          </div>
+
+          <div class="passo" id="p4" role="group" aria-labelledby="t4">
+            <h3 class="anton" id="t4"><b>4</b>Teus dados</h3>
+            <div class="campos">
+              <label>Nome<input id="nome" name="nome" autocomplete="name" maxlength="60" placeholder="Como tu se chama" required></label>
+              <label>WhatsApp com DDD<input id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="(81) 9 0000-0000" required></label>
+              <label class="largo">Observação <span class="opc">(opcional)</span>
+                <textarea id="obs" name="obs" rows="3" maxlength="300" placeholder="Quero um desenho tal, tenho foto de referência…"></textarea>
+                <span class="contador" id="contador">0/300</span>
+              </label>
+              <!-- armadilha anti-robô: fica escondido para pessoas -->
+              <label class="hp" aria-hidden="true">Site<input id="site" name="site" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <p class="lgpd">Teu nome e WhatsApp são usados só pra esse agendamento. <a href="privacidade.html">Privacidade</a></p>
+          </div>
+        </div>
+
+        <aside class="resumo" aria-live="polite">
+          <h3 class="anton">Teu horário</h3>
+          <dl>
+            <div><dt>Barbeiro</dt><dd data-r="barbeiro">—</dd></div>
+            <div><dt>Serviço</dt><dd data-r="servico">—</dd></div>
+            <div><dt>Dia e hora</dt><dd data-r="quando">—</dd></div>
+          </dl>
+          <p class="linha" data-r="linha">Escolhe barbeiro, serviço e horário</p>
+          <button class="zap" id="confirmar" type="submit" disabled>Pedir horário</button>
+          <p class="erro" id="erro" role="alert" hidden></p>
+          <p class="aviso">Atendimento só com hora marcada. Pra remarcar, avisa com antecedência.</p>
+        </aside>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  Barbearia Iluminada, Recife – PE<br>
+  Site por Messias Kaynã · <a href="privacidade.html">Privacidade</a>
+</footer>
+<script src="js/demo.js"></script>
+<script src="js/api.js?v=3"></script>
+<script src="js/agendar.js?v=4"></script>
+</body>
+</html>
