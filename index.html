@@ -8,14 +8,19 @@
 <meta name="description" content="Barbearia Iluminada 81, Recife. Degradê na régua, nevou, luzes e risquinho na navalha. Agenda online.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iluminada 81">
 <meta property="og:title" content="Iluminada 81 · Barbearia">
 <meta property="og:description" content="Salão de cria no 81. Marca teu horário online.">
-<meta property="og:image" content="/img/logo-original.png">
+<meta property="og:image" content="https://messiaskayna7.github.io/barbearia-iluminada-demo/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/inicio.css?v=6">
+<link rel="stylesheet" href="css/inicio.css?v=7">
 </head>
 <body class="trancado">
 <header>
@@ -37,7 +42,7 @@
           <a class="zap big ghost" href="#planos">Ver planos</a>
         </div>
       </div>
-      <div class="logo"><img src="img/logo.png" alt="Iluminada Barbearia, 81" width="900" height="684"></div>
+      <div class="logo"><img src="img/logo.webp" alt="Iluminada Barbearia, 81" width="760" height="578" fetchpriority="high"></div>
     </div>
     <span class="pichado tag" aria-hidden="true">tá gerando!</span>
     <!-- Pichações de fundo (só enfeite) -->
@@ -65,13 +70,13 @@
       <h2 class="anton">Os trampo</h2>
       <p class="intro">Foto da cadeira, sem filtro. Escolhe o teu e mostra no direct.</p>
     </div>
-    <!-- Para trocar as fotos: substitua os arquivos img/corte-*.jpg (formato retrato) -->
+    <!-- Para trocar as fotos: coloque o original em Infos/fotos-originais e gere o .webp (720px de largura, formato retrato) -->
     <div class="wrap"><div class="parede">
-      <figure class="lambe"><img src="img/corte-platinado.jpg" alt="Cabelo platinado curtinho com degradê na nuca" loading="lazy">
+      <figure class="lambe"><img src="img/corte-platinado.webp" alt="Cabelo platinado curtinho com degradê na nuca" loading="lazy">
         <figcaption class="marker">Platinado</figcaption></figure>
-      <figure class="lambe"><img src="img/corte-freestyle.jpg" alt="Corte com degradê e desenho freestyle na lateral" loading="lazy">
+      <figure class="lambe"><img src="img/corte-freestyle.webp" alt="Corte com degradê e desenho freestyle na lateral" loading="lazy">
         <figcaption class="marker">Freestyle<small>Corte + desenho</small></figcaption></figure>
-      <figure class="lambe"><img src="img/corte-reflexo.jpg" alt="Reflexo em bolinhas descoloridas com degradê na lateral" loading="lazy">
+      <figure class="lambe"><img src="img/corte-reflexo.webp" alt="Reflexo em bolinhas descoloridas com degradê na lateral" loading="lazy">
         <figcaption class="marker">Reflexo</figcaption></figure>
     </div></div>
   </section>
@@ -141,6 +146,7 @@
     </div>
   </section>
 </main>
+<a class="zap fixo-agendar" href="agendar.html" aria-hidden="true" tabindex="-1">Marcar horário</a>
 <audio id="trilha" loop preload="auto" src="audio/trilha.mp3"></audio>
 <button class="som" type="button" aria-label="Música de fundo" aria-pressed="false" hidden>
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -152,6 +158,6 @@
 </footer>
 <script src="js/demo.js"></script>
 <script src="js/api.js?v=3"></script>
-<script src="js/inicio.js?v=3"></script>
+<script src="js/inicio.js?v=4"></script>
 </body>
 </html>

@@ -63,6 +63,21 @@
     if (c.horario_texto && hor) hor.textContent = ' · ' + c.horario_texto;
   } catch {}
 
+  // Celular: botão fixo aparece quando os botões da abertura e o "Chama no zap" saem da tela
+  const fixo = document.querySelector('.fixo-agendar');
+  if (fixo && 'IntersectionObserver' in window) {
+    const vendo = new Set();
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vendo.add(e.target) : vendo.delete(e.target));
+      const ver = vendo.size === 0;
+      fixo.classList.toggle('ver', ver);
+      fixo.setAttribute('aria-hidden', String(!ver));
+      fixo.tabIndex = ver ? 0 : -1;
+    });
+    [document.querySelector('.fachada .acoes'), document.getElementById('chama'), document.querySelector('footer')]
+      .filter(Boolean).forEach(a => obs.observe(a));
+  }
+
   // Planos: "Quero o X" abre o WhatsApp já com o plano escrito
   document.querySelectorAll('.passe .valor .zap').forEach(a => a.addEventListener('click', e => {
     const zap = document.querySelector('[data-zap]');

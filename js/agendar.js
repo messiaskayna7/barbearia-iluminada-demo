@@ -10,7 +10,12 @@
   const PLANOS = { bronze: 'Bronze', prata: 'Prata', ouro: 'Ouro' };
 
   const st = { barbeiro: null, servico: null, estilo: null, plano: '', dia: null, hora: null };
-  let barbeiros = [], servicos = [], dias = [], hoje = null, pedidoDias = 0, pedidoHoras = 0;
+  let barbeiros = [], servicos = [], dias = [], hoje = null, pedidoDias = 0, pedidoHoras = 0, config = {};
+
+  // Dados do cliente guardados só neste aparelho, pra próxima vez
+  const CHAVE = 'ilu-cliente';
+  const lembrado = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; } };
+  const lembrar = d => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch {} };
 
   const nomeBarbeiro = v => v === 'tanto' ? 'Tanto faz' : (barbeiros.find(b => String(b.id) === v)?.nome || '—');
   const servicoSel = () => servicos.find(s => String(s.id) === st.servico);
@@ -29,8 +34,33 @@
     b.addEventListener('click', () => escolher(grupo, val));
     return b;
   }
-  // Cartão do serviço: foto + nome + preço + duração
+  // Cartão do serviço: foto + nome + preço + duração (+ lupa para ver a foto grande)
   function cartaoServico(s) {
+    const caixa = document.createElement('div');
+    caixa.className = 'srv-caixa';
+    caixa.append(botaoServico(s));
+    if (s.foto) {
+      const lupa = document.createElement('button');
+      lupa.type = 'button'; lupa.className = 'lupa';
+      lupa.setAttribute('aria-label', `Ver foto maior: ${s.nome}`);
+      lupa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+      lupa.addEventListener('click', () => {
+        const img = caixa.querySelector('.op img');
+        const doEstilo = String(s.id) === st.servico && estiloSel();
+        abrirZoom(img ? img.getAttribute('src') : s.foto, (doEstilo ? `${s.nome} · ${doEstilo.nome}` : s.nome) + (s.preco_centavos != null ? ` · ${reais(s.preco_centavos)}` : ''));
+      });
+      caixa.append(lupa);
+    }
+    return caixa;
+  }
+  const zoom = document.getElementById('zoom');
+  function abrirZoom(src, legenda) {
+    document.getElementById('zoom-img').src = src;
+    document.getElementById('zoom-leg').textContent = legenda;
+    if (zoom.showModal) zoom.showModal(); else zoom.setAttribute('open', '');
+  }
+  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); }); // toque fora da foto fecha
+  function botaoServico(s) {
     const b = botao('', String(s.id), 'servico', { rotulo: `${s.nome}${s.preco_centavos != null ? ', ' + reais(s.preco_centavos) : ''}, ${s.duracao_min} minutos` });
     b.classList.add('srv');
     b.innerHTML = (s.foto ? `<img src="${esc(s.foto)}" alt="" loading="lazy" decoding="async">` : '<span class="srv-sem-foto" aria-hidden="true"></span>')
@@ -143,6 +173,39 @@
   mascaraFone(fone);
   obs.addEventListener('input', () => { document.getElementById('contador').textContent = `${obs.value.length}/300`; });
   [nome, fone].forEach(i => i.addEventListener('input', () => i.removeAttribute('aria-invalid')));
+  const salvo = lembrado(), esquecer = document.getElementById('esquecer');
+  if (salvo.nome) nome.value = salvo.nome;
+  if (salvo.fone) fone.value = salvo.fone;
+  esquecer.hidden = !(salvo.nome || salvo.fone);
+  esquecer.addEventListener('click', () => {
+    try { localStorage.removeItem(CHAVE); } catch {}
+    nome.value = ''; fone.value = ''; esquecer.hidden = true; nome.focus();
+  });
+
+  // Cancelar pedido (código + WhatsApp)
+  const caixaCancelar = document.getElementById('cancelar'), fc = document.getElementById('form-cancelar');
+  const cxCodigo = document.getElementById('cx-codigo'), cxFone = document.getElementById('cx-fone');
+  const cxErro = document.getElementById('cx-erro'), cxOk = document.getElementById('cx-ok'), cxBotao = document.getElementById('cx-botao');
+  mascaraFone(cxFone);
+  if (salvo.fone) cxFone.value = salvo.fone;
+  const codigoUrl = new URLSearchParams(location.search).get('cancelar');
+  if (codigoUrl) { caixaCancelar.open = true; cxCodigo.value = codigoUrl.toUpperCase(); setTimeout(() => caixaCancelar.scrollIntoView({ block: 'center' }), 300); }
+  cxCodigo.addEventListener('input', () => { cxCodigo.value = cxCodigo.value.toUpperCase(); });
+  fc.addEventListener('submit', async e => {
+    e.preventDefault();
+    cxErro.hidden = true; cxOk.hidden = true;
+    cxBotao.disabled = true; cxBotao.textContent = 'Cancelando…';
+    try {
+      const r = await api('/api/cancelar', { metodo: 'POST', corpo: { codigo: cxCodigo.value, whatsapp: cxFone.value } });
+      const zap = linkZap(`Fala! Cancelei meu horário pelo site:\n✂️ ${r.servico}\n💈 ${r.barbeiro}\n📅 ${rotuloLongo(r.data)} às ${r.hora}\nCódigo: ${r.codigo}`);
+      cxOk.innerHTML = `<p><b>Pedido cancelado.</b> ${esc(r.servico)} com ${esc(r.barbeiro)}, ${esc(rotuloLongo(r.data))} às ${esc(r.hora)}. O horário ficou livre de novo.</p>`
+        + (zap ? `<a class="zap zap-verde" href="${esc(zap)}" target="_blank" rel="noopener">Avisar o barbeiro no WhatsApp</a>` : '');
+      cxOk.hidden = false; cxCodigo.value = '';
+      if (st.barbeiro && st.servico) carregarDias();
+    } catch (err) {
+      cxErro.textContent = err.message; cxErro.hidden = false;
+    } finally { cxBotao.disabled = false; cxBotao.textContent = 'Cancelar pedido'; }
+  });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -165,6 +228,8 @@
           site: document.getElementById('site').value,
         },
       });
+      lembrar({ nome: n, fone: fone.value });
+      document.getElementById('esquecer').hidden = false;
       sucesso(r, n);
     } catch (err) {
       mostrarErro(err.message);
@@ -174,16 +239,46 @@
     }
   });
 
+  // Links úteis depois do pedido
+  const numeroZap = () => String(config.whatsapp || '').replace(/\D/g, '');
+  const linkZap = texto => numeroZap() ? `https://wa.me/${numeroZap()}?text=${encodeURIComponent(texto)}` : '';
+  const utc = (data, hora, mais = 0) => new Date(new Date(`${data}T${hora}:00-03:00`).getTime() + mais * 60000)
+    .toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  function linksAgenda(r, duracao) {
+    const titulo = `${r.servico} · Iluminada 81`, local = config.endereco || 'Barbearia Iluminada 81, Recife – PE';
+    const detalhes = `Com ${r.barbeiro || 'o barbeiro'}. Código do pedido: ${r.codigo}`;
+    const ini = utc(r.data, r.hora), fim = utc(r.data, r.hora, duracao);
+    const google = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + `&text=${encodeURIComponent(titulo)}&dates=${ini}/${fim}&details=${encodeURIComponent(detalhes)}&location=${encodeURIComponent(local)}`;
+    const limpa = t => t.replace(/[\\;,]/g, c => '\\' + c);
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Iluminada 81//Agenda//PT', 'BEGIN:VEVENT',
+      `UID:${r.codigo}@iluminada81`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`,
+      `DTSTART:${ini}`, `DTEND:${fim}`, `SUMMARY:${limpa(titulo)}`, `DESCRIPTION:${limpa(detalhes)}`, `LOCATION:${limpa(local)}`,
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${limpa(titulo)}`, 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    return { google, ics: URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })) };
+  }
+
   function sucesso(r, n) {
     const s = servicoSel();
+    const servicoTxt = r.servico || nomeServico(s);
+    const quando = `${rotuloLongo(r.data, hoje || undefined)} às ${r.hora}`;
+    const zap = linkZap(`Fala! Acabei de pedir um horário pelo site:\n✂️ ${servicoTxt}${s?.preco_centavos != null ? ' (' + reais(s.preco_centavos) + ')' : ''}\n💈 ${r.barbeiro || 'Tanto faz'}\n📅 ${quando}\n🙋 ${n}\nCódigo: ${r.codigo}`);
+    const ag = linksAgenda({ ...r, servico: servicoTxt }, s?.duracao_min || 40);
     [...form.children].forEach(c => c.hidden = true);
     const quem = r.barbeiro ? 'O ' + r.barbeiro : 'O barbeiro';
     form.insertAdjacentHTML('beforeend', `
       <div class="feito" tabindex="-1">
         <h3 class="anton">Pedido enviado!</h3>
-        <p>${esc(n.split(' ')[0])}, teu pedido de ${esc((r.servico || nomeServico(s)).toLowerCase())} pra ${esc(rotuloLongo(r.data, hoje || undefined))} às ${esc(r.hora)} chegou.
+        <p>${esc(n.split(' ')[0])}, teu pedido de ${esc(servicoTxt.toLowerCase())} pra ${esc(quando)} chegou.
            ${esc(quem)} confirma e tu recebe a resposta no WhatsApp.</p>
-        <p class="codigo">Código do pedido: ${esc(r.codigo)}</p>
+        <p class="codigo">Código do pedido: <b>${esc(r.codigo)}</b><br><small>Guarda esse código: com ele tu cancela pelo site se precisar.</small></p>
+        ${zap ? `<a class="zap zap-verde" href="${esc(zap)}" target="_blank" rel="noopener">Avisar no WhatsApp</a>` : ''}
+        <div class="agenda-cel">
+          <span>Salvar na agenda do celular:</span>
+          <a class="zap ghost" href="${esc(ag.google)}" target="_blank" rel="noopener">Google Agenda</a>
+          <a class="zap ghost" href="${esc(ag.ics)}" download="horario-iluminada81.ics">iPhone / outros</a>
+        </div>
         <div class="acoes">
           <button class="zap" type="button" id="denovo">Fazer outro agendamento</button>
           <a class="zap ghost" href="./">Voltar pro início</a>
@@ -201,7 +296,7 @@
   // Início: carrega barbeiros e serviços
   (async () => {
     try {
-      [barbeiros, servicos] = await Promise.all([api('/api/barbeiros'), api('/api/servicos')]);
+      [barbeiros, servicos, config] = await Promise.all([api('/api/barbeiros'), api('/api/servicos'), api('/api/config').catch(() => ({}))]);
     } catch (e) {
       g('barbeiro').innerHTML = `<p class="vazio">Não deu pra carregar a agenda agora. ${esc(e.message)}</p>`;
       g('servico').innerHTML = '';

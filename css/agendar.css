@@ -95,3 +95,56 @@
 .estilos .op{display:inline-flex;align-items:center;gap:8px}
 .estilos .op.com-foto{padding:4px 13px 4px 4px}
 .estilos .op img{width:34px;height:34px;object-fit:cover;border-radius:6px;display:block}
+
+/* Cartão de serviço com lupa para ver a foto grande */
+.srv-caixa{position:relative;display:flex}
+.srv-caixa>.op.srv{flex:1;width:100%}
+.lupa{position:absolute;top:8px;right:8px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;
+  border:2px solid #000;background:rgba(242,245,248,.92);color:#000;cursor:pointer;box-shadow:0 2px 0 #000}
+.lupa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.lupa:active{transform:translateY(1px);box-shadow:none}
+.zoom{border:3px solid #000;padding:0;background:#000;max-width:min(92vw,520px);width:100%;box-shadow:8px 8px 0 var(--gelo)}
+.zoom::backdrop{background:rgba(5,10,40,.82)}
+.zoom img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
+.zoom-leg{margin:0;padding:12px 16px;color:#F2F5F8;font-weight:800}
+.zoom form{position:absolute;top:8px;right:8px;margin:0}
+.zoom .fechar{width:40px;height:40px;border-radius:50%;border:2px solid #000;background:var(--gelo);color:#000;font-size:1.1rem;font-weight:800;cursor:pointer}
+
+/* Tela de pedido enviado: WhatsApp e agenda do celular */
+.zap.zap-verde{background:#25D366;color:#000;border-color:#000;display:inline-flex;margin:0 auto 16px}
+.feito .codigo b{font-size:1.15rem;letter-spacing:.06em}
+.feito .codigo small{font-weight:600}
+.agenda-cel{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 20px;font-weight:700;font-size:.92rem}
+.agenda-cel span{flex-basis:100%}
+.agenda-cel .zap.ghost{background:transparent;color:#000;border-color:#000;padding:8px 14px;font-size:.92rem}
+
+/* Lembrar dados */
+.esquecer{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* Cancelar pedido */
+.cancelar{margin:-14px 0 28px;max-width:60ch;border:2px dashed var(--fg);border-radius:10px;padding:0 16px}
+.cancelar summary{cursor:pointer;font-weight:800;padding:12px 0;list-style-position:inside}
+.cancelar[open] summary{border-bottom:2px dashed var(--fg);margin-bottom:12px}
+.cancelar form{padding-bottom:16px}
+.cancelar form>p{margin:0 0 12px;color:var(--muted)}
+.cancelar .zap{margin-top:12px}
+.cancelar .campos input{text-transform:none}
+#cx-codigo{text-transform:uppercase;letter-spacing:.08em}
+.cx-ok{margin-top:14px;padding:12px 14px;background:var(--surface);border:2px solid var(--fg);border-left:8px solid #25D366}
+.cx-ok p{margin:0 0 10px}
+.cx-ok .zap-verde{margin:0}
+
+/* Pichações discretas no topo do agendamento */
+.pg-agendar #agendar{position:relative;overflow:hidden}
+.pichos-ag{position:absolute;inset:0 0 auto 0;height:320px;pointer-events:none;z-index:0}
+.pg-agendar #agendar>.wrap{position:relative;z-index:1}
+.pichos-ag>*{position:absolute;line-height:1;white-space:nowrap}
+.pichos-ag .marker{font-family:"Permanent Marker","Comic Sans MS",cursive;font-weight:400}
+.pichos-ag .a1{right:2%;top:calc(env(safe-area-inset-top,0px) + 70px);font-size:clamp(5rem,16vw,10rem);color:var(--muro);opacity:.1;transform:rotate(10deg)}
+.pichos-ag .a2{right:8%;top:calc(env(safe-area-inset-top,0px) + 112px);font-size:clamp(.8rem,1.6vw,1.1rem);color:#FF4FA3;opacity:.7;transform:rotate(-6deg)}
+.pichos-ag .a3{left:58%;top:calc(env(safe-area-inset-top,0px) + 200px);font-size:clamp(1.6rem,3.4vw,2.6rem);color:var(--muro);opacity:.16;transform:rotate(-5deg)}
+@media (max-width:560px){
+  .pichos-ag .a1{top:calc(env(safe-area-inset-top,0px) + 150px);right:-4%;font-size:34vw;opacity:.07}
+  .pichos-ag .a2{right:5%;top:calc(env(safe-area-inset-top,0px) + 66px);font-size:.78rem}
+  .pichos-ag .a3{display:none}
+}

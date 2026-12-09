@@ -8,11 +8,19 @@
 <meta name="description" content="Agende online na Barbearia Iluminada 81, Recife. Escolhe o barbeiro, o serviço e o horário.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iluminada 81">
+<meta property="og:title" content="Marca teu horário · Iluminada 81">
+<meta property="og:description" content="Escolhe o barbeiro, o corte e o horário. Rapidinho, pelo celular.">
+<meta property="og:image" content="https://messiaskayna7.github.io/barbearia-iluminada-demo/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/agendar.css?v=4">
+<link rel="stylesheet" href="css/agendar.css?v=5">
 </head>
 <body class="pg-agendar">
 <header>
@@ -23,10 +31,27 @@
 </header>
 <main>
   <section id="agendar" aria-label="Agendamento">
+    <div class="pichos-ag" aria-hidden="true">
+      <span class="a1 marker">81</span><span class="a2 tag">marca aí</span><span class="a3 marker">VTNH</span>
+    </div>
     <div class="wrap">
       <h2 class="anton">Marca teu horário</h2>
       <p class="intro">Escolhe o barbeiro, o serviço e o horário. Ele confirma e tu recebe a resposta no WhatsApp.</p>
       <p class="aviso-fixo"><b>Atendimento só com hora marcada.</b> Pra remarcar, avisa com antecedência.</p>
+
+      <details class="cancelar" id="cancelar">
+        <summary>Precisa cancelar um pedido?</summary>
+        <form id="form-cancelar" novalidate>
+          <p>Coloca o código que apareceu quando tu pediu e o WhatsApp que tu usou.</p>
+          <div class="campos">
+            <label>Código do pedido<input id="cx-codigo" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="Ex.: K7PQ2MXA" required></label>
+            <label>WhatsApp com DDD<input id="cx-fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="(81) 9 0000-0000" required></label>
+          </div>
+          <button class="zap" type="submit" id="cx-botao">Cancelar pedido</button>
+          <p class="erro" id="cx-erro" role="alert" hidden></p>
+          <div class="cx-ok" id="cx-ok" role="status" hidden></div>
+        </form>
+      </details>
 
       <form class="agenda" id="agenda" novalidate>
         <div class="form">
@@ -71,7 +96,7 @@
               <!-- armadilha anti-robô: fica escondido para pessoas -->
               <label class="hp" aria-hidden="true">Site<input id="site" name="site" tabindex="-1" autocomplete="off"></label>
             </div>
-            <p class="lgpd">Teu nome e WhatsApp são usados só pra esse agendamento. <a href="privacidade.html">Privacidade</a></p>
+            <p class="lgpd">Teu nome e WhatsApp são usados só pra esse agendamento e ficam salvos neste celular pra próxima vez. <button type="button" class="esquecer" id="esquecer" hidden>Apagar do celular</button> · <a href="privacidade.html">Privacidade</a></p>
           </div>
         </div>
 
@@ -91,12 +116,17 @@
     </div>
   </section>
 </main>
+<dialog class="zoom" id="zoom" aria-label="Foto do corte">
+  <form method="dialog"><button class="fechar" aria-label="Fechar">✕</button></form>
+  <img id="zoom-img" alt="">
+  <p class="zoom-leg" id="zoom-leg"></p>
+</dialog>
 <footer>
   Barbearia Iluminada, Recife – PE<br>
   Site por Messias Kaynã · <a href="privacidade.html">Privacidade</a>
 </footer>
 <script src="js/demo.js"></script>
 <script src="js/api.js?v=3"></script>
-<script src="js/agendar.js?v=4"></script>
+<script src="js/agendar.js?v=5"></script>
 </body>
 </html>
